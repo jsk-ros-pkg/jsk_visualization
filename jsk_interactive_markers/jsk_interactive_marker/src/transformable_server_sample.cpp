@@ -14,7 +14,11 @@ int main(int argc, char** argv)
   TransformableInteractiveServer* ti_server = new TransformableInteractiveServer();
 
   ti_server->run();
+  delete ti_server;
 #if ROS_VERSION_MAJOR != 1
+  // the node, before rclcpp::shutdown(), as marker_6dof: destroyed at the
+  // exit, after the context of rclcpp, it crashes on lyrical
+  ROS1_ROS2_COMPAT::g_node.reset();
   rclcpp::shutdown();
 #endif
 
