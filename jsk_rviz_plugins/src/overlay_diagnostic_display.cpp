@@ -458,7 +458,7 @@ namespace jsk_rviz_plugins
     painter.setFont(font);
     painter.setPen(pen);
     QFontMetrics metrics(font);
-    const int text_width = metrics.width(text.c_str());
+    const int text_width = JSK_RVIZ_PLUGINS_TEXT_WIDTH(metrics, text.c_str());
     const int text_height = metrics.height();
     painter.restore();
     return text_width;
@@ -497,7 +497,7 @@ namespace jsk_rviz_plugins
     painter.setPen(pen);
     painter.setBrush(fg_color);
     QFontMetrics metrics(font);
-    const int text_width = metrics.width(text.c_str());
+    const int text_width = JSK_RVIZ_PLUGINS_TEXT_WIDTH(metrics, text.c_str());
     const int text_height = metrics.height();
     if (overlay_->getTextureWidth() > text_width) {
       path.addText((overlay_->getTextureWidth() - text_width) / 2.0,
