@@ -51,7 +51,7 @@ namespace jsk_rviz_plugins
       signal_mapper->setMapping(tbutton, i);
       h_layout->addWidget(tbutton);
     };
-    connect(signal_mapper, SIGNAL(mapped(int)),
+    connect(signal_mapper, JSK_RVIZ_PLUGINS_SIGNAL_MAPPED_INT,
             this, SLOT(callRequestEmptyCommand(int)));
     layout->addLayout(h_layout);
 #if ROS_VERSION_MAJOR == 1

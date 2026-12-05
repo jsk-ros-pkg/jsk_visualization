@@ -49,4 +49,12 @@
 #define JSK_RVIZ_PLUGINS_TEXT_WIDTH(metrics, text) (metrics).width(text)
 #endif
 
+// QSignalMapper::mapped(int) is gone in Qt6, mappedInt(int) is since Qt 5.15;
+// SIGNAL() of a missing signal only warns at run time, and the buttons do nothing
+#if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
+#define JSK_RVIZ_PLUGINS_SIGNAL_MAPPED_INT SIGNAL(mappedInt(int))
+#else
+#define JSK_RVIZ_PLUGINS_SIGNAL_MAPPED_INT SIGNAL(mapped(int))
+#endif
+
 #endif  // JSK_RVIZ_PLUGINS_QT_COMPAT_H_
