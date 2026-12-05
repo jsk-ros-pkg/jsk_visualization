@@ -2,7 +2,7 @@
 #if ROS_VERSION_MAJOR != 1
 #include <rviz_common/config.hpp>
 #include <rviz_common/display_context.hpp>
-#include <ament_index_cpp/get_package_share_directory.hpp>
+#include <ament_index_cpp/get_package_share_path.hpp>
 #else
 #include "rviz/config.h"
 #endif
@@ -82,7 +82,7 @@ namespace jsk_rviz_plugins
 
     std::string icon_path_prefix;
     if(!icon_package_name.empty())
-      icon_path_prefix = ament_index_cpp::get_package_share_directory(icon_package_name) + std::string("/icons/");
+      icon_path_prefix = (ament_index_cpp::get_package_share_path(icon_package_name) / "icons").string() + "/";
 
     std::vector<std::string> button_ids = param("rviz_service_call.buttons", std::vector<std::string>());
     if (button_ids.empty()) {
