@@ -56,8 +56,8 @@
   <depend condition="$ROS_VERSION == 2">libopencv-dev</depend>
   <depend condition="$ROS_VERSION == 2">pluginlib</depend>
   <!-- the Qt of rviz_common: Qt5 until kilted, Qt6 since lyrical -->
-  <depend condition="$ROS_DISTRO == humble or $ROS_DISTRO == jazzy or $ROS_DISTRO == kilted">qtbase5-dev</depend>
-  <depend condition="$ROS_VERSION == 2 and $ROS_DISTRO != humble and $ROS_DISTRO != jazzy and $ROS_DISTRO != kilted">qt6-base-dev</depend>
+  <depend condition="$ROS_DISTRO == humble or ($ROS_DISTRO == jazzy or $ROS_DISTRO == kilted)">qtbase5-dev</depend>
+  <depend condition="$ROS_VERSION == 2 and ($ROS_DISTRO != humble and ($ROS_DISTRO != jazzy and $ROS_DISTRO != kilted))">qt6-base-dev</depend>
   <depend condition="$ROS_VERSION == 2">rclcpp</depend>
   <depend condition="$ROS_VERSION == 2">resource_retriever</depend>
   <depend condition="$ROS_VERSION == 2">rviz_common</depend>
