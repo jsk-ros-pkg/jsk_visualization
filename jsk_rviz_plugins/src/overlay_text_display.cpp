@@ -44,6 +44,12 @@
 #include <QPainter>
 #include <QStaticText>
 #include <QTextDocument>
+#if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
+#include <QRegularExpression>
+#define JSK_RVIZ_PLUGINS_QREGEXP QRegularExpression  // QRegExp is gone in Qt6
+#else
+#define JSK_RVIZ_PLUGINS_QREGEXP QRegExp
+#endif
 #include <boost/algorithm/string.hpp>
 #include <boost/format.hpp>
 #if ROS_VERSION_MAJOR == 1
@@ -323,7 +329,7 @@ namespace jsk_rviz_plugins
           QFontMetrics fm(painter.fontMetrics());
           QRect text_rect = fm.boundingRect(0, 0, w, h,
                                             Qt::TextWordWrap | Qt::AlignLeft | Qt::AlignTop,
-                                            only_wrapped_text.text().remove(QRegExp("<[^>]*>")));
+                                            only_wrapped_text.text().remove(JSK_RVIZ_PLUGINS_QREGEXP("<[^>]*>")));
           painter.drawStaticText(1, h - text_rect.height()+1, static_shadow);
           painter.drawStaticText(0, h - text_rect.height(), static_text);
         }
