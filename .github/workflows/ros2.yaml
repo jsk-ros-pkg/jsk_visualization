@@ -7,6 +7,19 @@ on:
 jobs:
   build_and_test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # lyrical and rolling (resolute) with the testing repository, as the
+        # build farm builds the releases with it
+        include:
+          - ROS_DISTRO: jazzy
+            ROS_REPO: main
+          - ROS_DISTRO: lyrical
+            ROS_REPO: testing
+          - ROS_DISTRO: rolling
+            ROS_REPO: testing
+    name: build_and_test (${{ matrix.ROS_DISTRO }})
     steps:
       - uses: actions/checkout@v4
       # All packages build on ROS 2 but jsk_interactive and
@@ -27,7 +40,8 @@ jobs:
           git checkout -q FETCH_HEAD
       - uses: ros-industrial/industrial_ci@master
         env:
-          ROS_DISTRO: jazzy
+          ROS_DISTRO: ${{ matrix.ROS_DISTRO }}
+          ROS_REPO: ${{ matrix.ROS_REPO }}
           # rosdep's `pip:` installer refuses to install globally on
           # Python >= 3.11 (PEP 668) unless explicitly told to.
           PIP_BREAK_SYSTEM_PACKAGES: '1'
