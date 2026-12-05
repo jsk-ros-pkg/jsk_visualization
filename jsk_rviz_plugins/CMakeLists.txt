@@ -69,7 +69,14 @@ if("$ENV{ROS_VERSION}" EQUAL 2)
   find_package(std_msgs REQUIRED)
   find_package(std_srvs REQUIRED)
   find_package(visualization_msgs REQUIRED)
-  find_package(Qt5 REQUIRED COMPONENTS Widgets)
+  # the Qt of rviz_common: Qt5 until kilted, Qt6 since lyrical
+  get_target_property(_rviz_common_libraries rviz_common::rviz_common INTERFACE_LINK_LIBRARIES)
+  if("${_rviz_common_libraries}" MATCHES "Qt6::")
+    set(${PROJECT_NAME}_QT Qt6)
+  else()
+    set(${PROJECT_NAME}_QT Qt5)
+  endif()
+  find_package(${${PROJECT_NAME}_QT} REQUIRED COMPONENTS Widgets)
   # cv_bridge only exports opencv_core/opencv_imgproc; video_capture_display
   # uses cv::VideoWriter of opencv_videoio
   find_package(OpenCV REQUIRED COMPONENTS core imgproc videoio)
@@ -249,7 +256,7 @@ if("$ENV{ROS_VERSION}" EQUAL 2)
     rviz_ogre_vendor::OgreMain
     rviz_ogre_vendor::OgreOverlay
     rviz_rendering::rviz_rendering
-    Qt5::Widgets
+    ${${PROJECT_NAME}_QT}::Widgets
     opencv_videoio
   )
   if(jsk_recognition_msgs_FOUND)
