@@ -27,6 +27,7 @@ from python_qt_binding.QtGui import QColor
 from python_qt_binding.QtGui import QIcon
 
 from jsk_rqt_plugins.compat import ros_compat, ROS_VERSION
+from jsk_rqt_plugins.compat import qt_enum
 from rqt_gui_py.plugin import Plugin
 from rqt_plot.rosplot import ROSData, RosPlotException
 from rqt_py_common.topic_completer import TopicCompleter
@@ -42,7 +43,10 @@ else:
 
 # Support both qt4 and qt5
 if LooseVersion(python_qt_binding.QT_BINDING_VERSION).version[0] >= 5:
-    from python_qt_binding.QtWidgets import QAction
+    if LooseVersion(python_qt_binding.QT_BINDING_VERSION).version[0] >= 6:
+        from python_qt_binding.QtGui import QAction  # QtGui since Qt6
+    else:
+        from python_qt_binding.QtWidgets import QAction
     from python_qt_binding.QtWidgets import QMenu
     from python_qt_binding.QtWidgets import QSizePolicy
     from python_qt_binding.QtWidgets import QVBoxLayout
@@ -107,7 +111,7 @@ class MatDataPlot3D(QWidget):
                 self.figure.tight_layout()
             except Exception:
                 pass
-            self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+            self.setSizePolicy(qt_enum(QSizePolicy, 'Policy', 'Expanding'), qt_enum(QSizePolicy, 'Policy', 'Expanding'))
             self.updateGeometry()
 
         def resizeEvent(self, event):
@@ -127,9 +131,9 @@ class MatDataPlot3D(QWidget):
                 return
             super(MatDataPlot3D.Canvas, self).draw()
 
-    _colors = [QColor(c) for c in [
-        Qt.red, Qt.blue, Qt.magenta, Qt.cyan, Qt.green, Qt.darkYellow,
-        Qt.black, Qt.darkRed, Qt.gray, Qt.darkCyan]]
+    _colors = [QColor(qt_enum(Qt, 'GlobalColor', c)) for c in [
+        'red', 'blue', 'magenta', 'cyan', 'green', 'darkYellow',
+        'black', 'darkRed', 'gray', 'darkCyan']]
 
     def __init__(self, parent=None, buffer_length=100, use_poly=True,
                  no_legend=False):
@@ -448,7 +452,7 @@ class Plot3DWidget(QWidget):
                     'Plot.dragEnterEvent(): not hasattr(event.source(), selectedItems) or len(event.source().selectedItems()) == 0')  # NOQA
                 return
             item = event.source().selectedItems()[0]
-            topic_name = item.data(0, Qt.UserRole)
+            topic_name = item.data(0, qt_enum(Qt, 'ItemDataRole', 'UserRole'))
             if topic_name == None:
                 qWarning(
                     'Plot.dragEnterEvent(): not hasattr(item, ros_topic_name_)')  # NOQA
@@ -469,7 +473,7 @@ class Plot3DWidget(QWidget):
             topic_name = str(event.mimeData().text())
         else:
             droped_item = event.source().selectedItems()[0]
-            topic_name = str(droped_item.data(0, Qt.UserRole))
+            topic_name = str(droped_item.data(0, qt_enum(Qt, 'ItemDataRole', 'UserRole')))
         self.add_topic(topic_name)
 
     @Slot(str)

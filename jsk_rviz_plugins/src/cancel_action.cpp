@@ -50,7 +50,7 @@ namespace jsk_rviz_plugins
 
     m_sigmap = new QSignalMapper(this);
 
-    connect(m_sigmap, SIGNAL(mapped(int)),this, SLOT(OnClickDeleteButton(int)));
+    connect(m_sigmap, JSK_RVIZ_PLUGINS_SIGNAL_MAPPED_INT,this, SLOT(OnClickDeleteButton(int)));
 
     //Button to send cancel topic
     QPushButton* send_topic_button_ = new QPushButton("Cancel Action");

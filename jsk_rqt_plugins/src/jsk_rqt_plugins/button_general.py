@@ -23,6 +23,7 @@ import yaml
 
 from resource_retriever import get_filename
 from jsk_rqt_plugins.compat import ros_compat, ROS_VERSION
+from jsk_rqt_plugins.compat import qt_enum
 if ROS_VERSION == 2:
     import time
 
@@ -38,7 +39,10 @@ from std_srvs.srv import SetBool
 from std_srvs.srv import Trigger
 
 if LooseVersion(python_qt_binding.QT_BINDING_VERSION).version[0] >= 5:
-    from python_qt_binding.QtWidgets import QAction
+    if LooseVersion(python_qt_binding.QT_BINDING_VERSION).version[0] >= 6:
+        from python_qt_binding.QtGui import QAction  # QtGui since Qt6
+    else:
+        from python_qt_binding.QtWidgets import QAction
     from python_qt_binding.QtWidgets import QCompleter
     from python_qt_binding.QtWidgets import QFileDialog
     from python_qt_binding.QtWidgets import QGroupBox
@@ -77,7 +81,7 @@ class ServiceButtonGeneralWidget(QWidget):
         self._layout_param = None
         self._translator = QTranslator()
         self._dialog = QFileDialog()
-        self._dialog.setFileMode(QFileDialog.ExistingFile)
+        self._dialog.setFileMode(qt_enum(QFileDialog, 'FileMode', 'ExistingFile'))
 
         # (not has_param(): a ROS 2 parameter is only there once declared)
         if ros_compat.get_param(self._node, "~layout_yaml_file", None) is not None:
@@ -164,7 +168,7 @@ class ServiceButtonGeneralWidget(QWidget):
                 else:  # self.button_type == "radio":
                     button = QRadioButton()
                 button.setSizePolicy(
-                    QSizePolicy(QSizePolicy.Preferred, QSizePolicy.Preferred))
+                    QSizePolicy(qt_enum(QSizePolicy, 'Policy', 'Preferred'), qt_enum(QSizePolicy, 'Policy', 'Preferred')))
                 if "image" in button_data:
                     try:
                         image_file = get_filename(
@@ -213,7 +217,7 @@ class ServiceButtonGeneralWidget(QWidget):
                         self.buttonCallback(button_data['service'], service_type, button))
                 if self.button_type == "push":
                     button.setToolButtonStyle(
-                        QtCore.Qt.ToolButtonTextUnderIcon)
+                        qt_enum(QtCore.Qt, 'ToolButtonStyle', 'ToolButtonTextUnderIcon'))
                 if ((self.button_type == "radio" or service_type == SetBool)
                         and ("default_value" in button_data
                              and button_data['default_value'])):

@@ -34,7 +34,7 @@
 
 #if ROS_VERSION_MAJOR != 1
 // tf2's LinearMath is ROS 1 tf's; the tf:: names used below
-#include <tf2/LinearMath/Transform.h>
+#include <tf2/LinearMath/Transform.hpp>
 #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
 namespace tf
 {

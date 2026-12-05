@@ -3,6 +3,7 @@
 
 #ifndef Q_MOC_RUN
 #include "rviz_compat.h"
+#include "qt_compat.h"
 #if ROS_VERSION_MAJOR != 1
 #include <rviz_common/panel.hpp>
 #include <std_srvs/srv/empty.hpp>

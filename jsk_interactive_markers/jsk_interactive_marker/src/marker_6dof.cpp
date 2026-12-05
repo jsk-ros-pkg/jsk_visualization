@@ -38,9 +38,9 @@
 #include <interactive_markers/interactive_marker_server.hpp>
 #include <interactive_markers/tools.hpp>
 #include <interactive_markers/menu_handler.hpp>
-#include <tf2_ros/buffer.h>
-#include <tf2_ros/transform_broadcaster.h>
-#include <tf2_ros/transform_listener.h>
+#include <tf2_ros/buffer.hpp>
+#include <tf2_ros/transform_broadcaster.hpp>
+#include <tf2_ros/transform_listener.hpp>
 #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
 #include <geometry_msgs/msg/pose_stamped.hpp>
 #include <visualization_msgs/msg/interactive_marker.hpp>
@@ -130,7 +130,7 @@ public:
     }
 #if ROS_VERSION_MAJOR != 1
     if (publish_tf_) {
-      tf_broadcaster_.reset(new tf2_ros::TransformBroadcaster(node));
+      tf_broadcaster_.reset(new tf2_ros::TransformBroadcaster(*node));
       tf_buffer_.reset(new tf2_ros::Buffer(node->get_clock()));
       tf_listener_.reset(new tf2_ros::TransformListener(*tf_buffer_));
     }

@@ -218,7 +218,7 @@ namespace jsk_rviz_plugins
     }
 #endif
     layout->addStretch();
-    connect(signal_mapper_, SIGNAL(mapped(int)), this, SLOT(buttonCallback(int)));
+    connect(signal_mapper_, JSK_RVIZ_PLUGINS_SIGNAL_MAPPED_INT, this, SLOT(buttonCallback(int)));
     // QToolButton* button = new QToolButton();
     
     // // button->setPopupMode(QToolButton::MenuButtonPopup);

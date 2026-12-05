@@ -273,12 +273,12 @@ namespace jsk_rviz_plugins
     QFontMetrics fm = fontMetrics();
     int max_width = 0;
     for (size_t i = 0; i < msg->menus.size(); i++) {
-      int w = fm.width(getMenuString(msg, i).c_str());
+      int w = JSK_RVIZ_PLUGINS_TEXT_WIDTH(fm, getMenuString(msg, i).c_str());
       if (max_width < w) {
         max_width = w;
       }
     }
-    int w = fm.width(msg->title.c_str());
+    int w = JSK_RVIZ_PLUGINS_TEXT_WIDTH(fm, msg->title.c_str());
     
     if (max_width < w) {
       max_width = w;
@@ -471,7 +471,7 @@ namespace jsk_rviz_plugins
       }
       if (next_menu_->current_index <= next_menu_->menus.size()) {
         // draw '>'
-        painter.drawText(menu_padding_x - fontMetrics().width(">") * 2,
+        painter.drawText(menu_padding_x - JSK_RVIZ_PLUGINS_TEXT_WIDTH(fontMetrics(), ">") * 2,
                          line_height * ( 1 + next_menu_->current_index ) + menu_padding_y + menu_last_padding_y,
                          w, line_height,
                          Qt::TextWordWrap | Qt::AlignLeft | Qt::AlignTop,

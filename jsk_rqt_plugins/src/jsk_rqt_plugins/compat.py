@@ -83,3 +83,18 @@ def exit_on_shutdown():
     # (from the terminal and from launch): ignore the second one, which
     # would break the shutdown after the loop
     signal.signal(signal.SIGINT, signal.SIG_IGN)
+
+
+def qt_enum(cls, enum, name):
+    """`cls.enum.name` of PyQt6, whose enums are scoped, or `cls.name` of
+    PyQt5 and PyQt4, e.g. qt_enum(QSizePolicy, 'Policy', 'Expanding')."""
+    scoped = getattr(cls, enum, None)
+    if scoped is not None and hasattr(scoped, name):
+        return getattr(scoped, name)
+    return getattr(cls, name)
+
+
+def exec_dialog(dialog):
+    """dialog.exec() of PyQt6, which has no exec_(), or dialog.exec_()."""
+    exec_ = getattr(dialog, 'exec_', None) or getattr(dialog, 'exec')
+    return exec_()

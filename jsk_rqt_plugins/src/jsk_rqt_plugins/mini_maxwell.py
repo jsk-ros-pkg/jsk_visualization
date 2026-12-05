@@ -19,6 +19,7 @@ from python_qt_binding.QtGui import QPainter
 from python_qt_binding.QtGui import QPen
 
 from jsk_rqt_plugins.compat import ros_compat, ROS_VERSION
+from jsk_rqt_plugins.compat import qt_enum
 from rqt_gui_py.plugin import Plugin
 from std_msgs.msg import Bool
 if ROS_VERSION == 2:
@@ -29,7 +30,10 @@ else:
     from std_msgs.msg import Time
 
 if LooseVersion(python_qt_binding.QT_BINDING_VERSION).version[0] >= 5:
-    from python_qt_binding.QtWidgets import QAction
+    if LooseVersion(python_qt_binding.QT_BINDING_VERSION).version[0] >= 6:
+        from python_qt_binding.QtGui import QAction  # QtGui since Qt6
+    else:
+        from python_qt_binding.QtWidgets import QAction
     from python_qt_binding.QtWidgets import QMenu
     from python_qt_binding.QtWidgets import QWidget
 
@@ -115,10 +119,10 @@ class DRCEnvironmentViewerWidget(QWidget):
 
             if self.is_disabled:
                 qp.fillRect(rect, self._DISABLED_COLOR)
-                qp.drawText(rect, QtCore.Qt.AlignCenter, self._FROWN)
+                qp.drawText(rect, qt_enum(QtCore.Qt, 'AlignmentFlag', 'AlignCenter'), self._FROWN)
             elif self.is_blackout:
                 qp.fillRect(rect, self._BLACKOUT_COLOR)
-                qp.drawText(rect, QtCore.Qt.AlignCenter, self._FROWN)
+                qp.drawText(rect, qt_enum(QtCore.Qt, 'AlignmentFlag', 'AlignCenter'), self._FROWN)
                 time_diff = (
                     self.next_whiteout_time - ros_compat.now_sec(self._node))
                 if time_diff < 0:
@@ -128,7 +132,7 @@ class DRCEnvironmentViewerWidget(QWidget):
                 qp.setFont(QFont('Helvetica', 30))
                 qp.drawText(
                     0, rect.height() - 150, rect.width(), 150,
-                    QtCore.Qt.AlignCenter, "%.1f sec" % time_diff)
+                    qt_enum(QtCore.Qt, 'AlignmentFlag', 'AlignCenter'), "%.1f sec" % time_diff)
                 # 0-360
                 if time_ratio > 0:
                     rad = int(math.fmod(time_ratio * 360 + 90*16, 360) * 16)
@@ -138,5 +142,5 @@ class DRCEnvironmentViewerWidget(QWidget):
                         90*16, rad)
             else:
                 qp.fillRect(rect, self._OK_COLOR)
-                qp.drawText(rect, QtCore.Qt.AlignCenter, self._SMILEY)
+                qp.drawText(rect, qt_enum(QtCore.Qt, 'AlignmentFlag', 'AlignCenter'), self._SMILEY)
             qp.end()

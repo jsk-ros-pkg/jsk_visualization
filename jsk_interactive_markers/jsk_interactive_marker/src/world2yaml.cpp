@@ -11,8 +11,8 @@
 #endif
 #if ROS_VERSION_MAJOR != 1
 // tf2's LinearMath is ROS 1 tf's
-#include <tf2/LinearMath/Matrix3x3.h>
-#include <tf2/LinearMath/Quaternion.h>
+#include <tf2/LinearMath/Matrix3x3.hpp>
+#include <tf2/LinearMath/Quaternion.hpp>
 namespace tf
 {
   using tf2::Matrix3x3;

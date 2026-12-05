@@ -23,6 +23,7 @@ import yaml
 
 from resource_retriever import get_filename
 from jsk_rqt_plugins.compat import ros_compat, ROS_VERSION
+from jsk_rqt_plugins.compat import exec_dialog
 if ROS_VERSION == 1:
     import rospy
 from rqt_gui_py.plugin import Plugin
@@ -32,7 +33,10 @@ from std_msgs.msg import UInt8
 from .dialogs import ComboBoxDialog
 
 if LooseVersion(python_qt_binding.QT_BINDING_VERSION).version[0] >= 5:
-    from python_qt_binding.QtWidgets import QAction
+    if LooseVersion(python_qt_binding.QT_BINDING_VERSION).version[0] >= 6:
+        from python_qt_binding.QtGui import QAction  # QtGui since Qt6
+    else:
+        from python_qt_binding.QtWidgets import QAction
     from python_qt_binding.QtWidgets import QComboBox
     from python_qt_binding.QtWidgets import QLabel
     from python_qt_binding.QtWidgets import QMenu
@@ -131,7 +135,7 @@ class StatusLightWidget(QWidget):
             return
 
     def trigger_configuration(self):
-        self._dialog.exec_()
+        exec_dialog(self._dialog)
         self.setupSubscriber(self._status_topics[self._dialog.number])
 
     def updateTopics(self):

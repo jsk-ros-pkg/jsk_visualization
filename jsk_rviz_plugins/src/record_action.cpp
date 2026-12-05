@@ -30,10 +30,10 @@ namespace jsk_rviz_plugins
     layout->addLayout( motion_record_layout );
     //End of Text Box and Add Button
     m_play_sigmap_ = new QSignalMapper(this);
-    connect(m_play_sigmap_, SIGNAL(mapped(int)),this, SLOT(OnClickPlayButton(int)));
+    connect(m_play_sigmap_, JSK_RVIZ_PLUGINS_SIGNAL_MAPPED_INT,this, SLOT(OnClickPlayButton(int)));
 
     m_delete_sigmap_ = new QSignalMapper(this);
-    connect(m_delete_sigmap_, SIGNAL(mapped(int)),this, SLOT(OnClickDeleteButton(int)));
+    connect(m_delete_sigmap_, JSK_RVIZ_PLUGINS_SIGNAL_MAPPED_INT,this, SLOT(OnClickDeleteButton(int)));
 
     setLayout( layout );
     connect( record_interface_button_, SIGNAL( clicked() ), this, SLOT( recordClick() ));

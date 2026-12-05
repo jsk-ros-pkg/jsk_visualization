@@ -52,7 +52,7 @@ namespace jsk_interactive_marker
     latest_pose_.orientation.w = 1.0;
     tf_buffer_.reset(new tf2_ros::Buffer(node_->get_clock()));
     tf_listener_.reset(new tf2_ros::TransformListener(*tf_buffer_));
-    tf_broadcaster_.reset(new tf2_ros::TransformBroadcaster(node_));
+    tf_broadcaster_.reset(new tf2_ros::TransformBroadcaster(*node_));
     pub_camera_info_ = node_->create_publisher<sensor_msgs::msg::CameraInfo>("~/camera_info", 1);
 #else
     ros::NodeHandle nh, pnh("~");
