@@ -22,6 +22,7 @@ import yaml
 
 from resource_retriever import get_filename
 from jsk_rqt_plugins.compat import ros_compat, ROS_VERSION
+from jsk_rqt_plugins.compat import qt_enum
 from rqt_gui_py.plugin import Plugin
 from std_msgs.msg import Bool
 from std_srvs.srv import Empty
@@ -180,7 +181,7 @@ class ServiceButtonGeneralWidget_in_tab(ServiceButtonGeneralWidget):
 
         self._layout_param = None
         self._dialog = QFileDialog()
-        self._dialog.setFileMode(QFileDialog.ExistingFile)
+        self._dialog.setFileMode(qt_enum(QFileDialog, 'FileMode', 'ExistingFile'))
         self._dialog.setNameFilter(
             self._translator.tr("YAML files (*.yaml *.yml)"))
 

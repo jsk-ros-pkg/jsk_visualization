@@ -32,6 +32,7 @@ from cv_bridge import CvBridge
 from cv_bridge import CvBridgeError
 from image_view2.msg import MouseEvent
 from jsk_rqt_plugins.compat import ros_compat, ROS_VERSION
+from jsk_rqt_plugins.compat import qt_enum, exec_dialog
 from resource_retriever import get_filename
 if ROS_VERSION == 1:
     import rospy
@@ -97,7 +98,7 @@ class ScaledLabel(QLabel):
     def resizeEvent(self, event):
         self.setPixmap(self._pixmap.scaled(
             self.width(), self.height(),
-            QtCore.Qt.KeepAspectRatio))
+            qt_enum(QtCore.Qt, 'AspectRatioMode', 'KeepAspectRatio')))
 
 
 class ImageView2Widget(QWidget):
@@ -120,9 +121,9 @@ class ImageView2Widget(QWidget):
         self.image_sub = None
         self.event_pub = None
         self.label = ScaledLabel()
-        self.label.setAlignment(Qt.AlignCenter)
+        self.label.setAlignment(qt_enum(Qt, 'AlignmentFlag', 'AlignCenter'))
         self.label.setSizePolicy(
-            QSizePolicy(QSizePolicy.Ignored, QSizePolicy.Ignored))
+            QSizePolicy(qt_enum(QSizePolicy, 'Policy', 'Ignored'), qt_enum(QSizePolicy, 'Policy', 'Ignored')))
         # self.label.installEventFilter(self)
         vbox = QVBoxLayout(self)
         vbox.addWidget(self.label)
@@ -143,7 +144,7 @@ class ImageView2Widget(QWidget):
         # list the image topics again: the list made at startup is empty on
         # ROS 2 (discovery has not found any topic yet) and stale on ROS 1
         self.updateTopics()
-        self._dialog.exec_()
+        exec_dialog(self._dialog)
         number = self._dialog.combo_box.currentIndex()
         if not 0 <= number < len(self._image_topics):
             ros_compat.logwarn(self._node, "No image topic is found")
@@ -214,13 +215,13 @@ class ImageView2Widget(QWidget):
                 size = self.cv_image.shape
                 img = QImage(self.cv_image.data,
                              size[1], size[0], size[2] * size[1],
-                             QImage.Format_RGB888)
+                             qt_enum(QImage, 'Format', 'Format_RGB888'))
                 # convert to QPixmap
                 self.pixmap = QPixmap(size[1], size[0])
                 self.pixmap.convertFromImage(img)
                 self.label.setPixmap(self.pixmap.scaled(
                     self.label.width(), self.label.height(),
-                    QtCore.Qt.KeepAspectRatio))
+                    qt_enum(QtCore.Qt, 'AspectRatioMode', 'KeepAspectRatio')))
                 # self.label.setPixmap(self.pixmap)
 
     def mousePosition(self, e):
@@ -249,10 +250,10 @@ class ImageView2Widget(QWidget):
     def mousePressEvent(self, e):
         msg = MouseEvent()
         msg.header.stamp = ros_compat.stamp_now(self._node)
-        if e.button() == Qt.LeftButton:
+        if e.button() == qt_enum(Qt, 'MouseButton', 'LeftButton'):
             msg.type = MouseEvent.MOUSE_LEFT_DOWN
             self.left_button_clicked = True
-        elif e.button() == Qt.RightButton:
+        elif e.button() == qt_enum(Qt, 'MouseButton', 'RightButton'):
             msg.type = MouseEvent.MOUSE_RIGHT_DOWN
         msg.width = self.label.pixmap().width()
         msg.height = self.label.pixmap().height()
@@ -263,7 +264,7 @@ class ImageView2Widget(QWidget):
             self.event_pub.publish(msg)
 
     def mouseReleaseEvent(self, e):
-        if e.button() == Qt.LeftButton:
+        if e.button() == qt_enum(Qt, 'MouseButton', 'LeftButton'):
             self.left_button_clicked = False
             msg = MouseEvent()
             msg.header.stamp = ros_compat.stamp_now(self._node)

@@ -27,6 +27,7 @@ from python_qt_binding.QtCore import QTimer
 from python_qt_binding.QtCore import Slot
 from python_qt_binding.QtGui import QIcon
 from jsk_rqt_plugins.compat import ros_compat, ROS_VERSION
+from jsk_rqt_plugins.compat import qt_enum
 if ROS_VERSION == 2:
     from ament_index_python.packages import get_package_share_directory
 else:
@@ -154,7 +155,7 @@ class HistogramPlotWidget(QWidget):
             topic_name = str(event.mimeData().text())
         else:
             droped_item = event.source().selectedItems()[0]
-            topic_name = str(droped_item.data(0, Qt.UserRole))
+            topic_name = str(droped_item.data(0, qt_enum(Qt, 'ItemDataRole', 'UserRole')))
         self.subscribe_topic(topic_name)
 
     @Slot()
@@ -290,7 +291,7 @@ class MatHistogramPlot(QWidget):
                 self.figure.tight_layout()
             except Exception:
                 pass
-            self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+            self.setSizePolicy(qt_enum(QSizePolicy, 'Policy', 'Expanding'), qt_enum(QSizePolicy, 'Policy', 'Expanding'))
             self.updateGeometry()
 
         def resizeEvent(self, event):

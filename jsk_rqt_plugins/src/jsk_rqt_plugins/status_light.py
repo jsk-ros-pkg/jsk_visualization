@@ -23,6 +23,7 @@ import yaml
 
 from resource_retriever import get_filename
 from jsk_rqt_plugins.compat import ros_compat, ROS_VERSION
+from jsk_rqt_plugins.compat import exec_dialog
 if ROS_VERSION == 1:
     import rospy
 from rqt_gui_py.plugin import Plugin
@@ -134,7 +135,7 @@ class StatusLightWidget(QWidget):
             return
 
     def trigger_configuration(self):
-        self._dialog.exec_()
+        exec_dialog(self._dialog)
         self.setupSubscriber(self._status_topics[self._dialog.number])
 
     def updateTopics(self):

@@ -23,6 +23,7 @@ import yaml
 
 from resource_retriever import get_filename
 from jsk_rqt_plugins.compat import ros_compat, ROS_VERSION
+from jsk_rqt_plugins.compat import qt_enum, exec_dialog
 if ROS_VERSION == 1:
     import rospy
 from rqt_gui_py.plugin import Plugin
@@ -97,9 +98,9 @@ class StringLabelWidget(QWidget):
         self.lock = Lock()
         vbox = QVBoxLayout(self)
         self.label = QLabel()
-        self.label.setAlignment(Qt.AlignLeft)
+        self.label.setAlignment(qt_enum(Qt, 'AlignmentFlag', 'AlignLeft'))
         self.label.setSizePolicy(
-            QSizePolicy(QSizePolicy.Ignored, QSizePolicy.Ignored))
+            QSizePolicy(qt_enum(QSizePolicy, 'Policy', 'Ignored'), qt_enum(QSizePolicy, 'Policy', 'Ignored')))
         font = QFont("Helvetica", 14)
         self.label.setFont(font)
         self.label.setWordWrap(True)
@@ -127,7 +128,7 @@ class StringLabelWidget(QWidget):
         self._update_label_timer.stop()
 
     def trigger_configuration(self):
-        self._dialog.exec_()
+        exec_dialog(self._dialog)
         self.setupSubscriber(self._dialog.value)
 
     def updateLabel(self):

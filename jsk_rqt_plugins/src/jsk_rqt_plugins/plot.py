@@ -27,6 +27,7 @@ from python_qt_binding.QtGui import QColor
 from python_qt_binding.QtGui import QIcon
 
 from jsk_rqt_plugins.compat import ros_compat, ROS_VERSION
+from jsk_rqt_plugins.compat import qt_enum
 from rqt_gui_py.plugin import Plugin
 from rqt_plot.rosplot import ROSData, RosPlotException
 from rqt_py_common.topic_completer import TopicCompleter
@@ -110,7 +111,7 @@ class MatDataPlot3D(QWidget):
                 self.figure.tight_layout()
             except Exception:
                 pass
-            self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+            self.setSizePolicy(qt_enum(QSizePolicy, 'Policy', 'Expanding'), qt_enum(QSizePolicy, 'Policy', 'Expanding'))
             self.updateGeometry()
 
         def resizeEvent(self, event):
@@ -451,7 +452,7 @@ class Plot3DWidget(QWidget):
                     'Plot.dragEnterEvent(): not hasattr(event.source(), selectedItems) or len(event.source().selectedItems()) == 0')  # NOQA
                 return
             item = event.source().selectedItems()[0]
-            topic_name = item.data(0, Qt.UserRole)
+            topic_name = item.data(0, qt_enum(Qt, 'ItemDataRole', 'UserRole'))
             if topic_name == None:
                 qWarning(
                     'Plot.dragEnterEvent(): not hasattr(item, ros_topic_name_)')  # NOQA
@@ -472,7 +473,7 @@ class Plot3DWidget(QWidget):
             topic_name = str(event.mimeData().text())
         else:
             droped_item = event.source().selectedItems()[0]
-            topic_name = str(droped_item.data(0, Qt.UserRole))
+            topic_name = str(droped_item.data(0, qt_enum(Qt, 'ItemDataRole', 'UserRole')))
         self.add_topic(topic_name)
 
     @Slot(str)
