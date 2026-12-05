@@ -38,7 +38,10 @@ from std_srvs.srv import SetBool
 from std_srvs.srv import Trigger
 
 if LooseVersion(python_qt_binding.QT_BINDING_VERSION).version[0] >= 5:
-    from python_qt_binding.QtWidgets import QAction
+    if LooseVersion(python_qt_binding.QT_BINDING_VERSION).version[0] >= 6:
+        from python_qt_binding.QtGui import QAction  # QtGui since Qt6
+    else:
+        from python_qt_binding.QtWidgets import QAction
     from python_qt_binding.QtWidgets import QCompleter
     from python_qt_binding.QtWidgets import QFileDialog
     from python_qt_binding.QtWidgets import QGroupBox
