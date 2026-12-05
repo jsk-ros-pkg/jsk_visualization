@@ -131,9 +131,9 @@ class MatDataPlot3D(QWidget):
                 return
             super(MatDataPlot3D.Canvas, self).draw()
 
-    _colors = [QColor(c) for c in [
-        Qt.red, Qt.blue, Qt.magenta, Qt.cyan, Qt.green, Qt.darkYellow,
-        Qt.black, Qt.darkRed, Qt.gray, Qt.darkCyan]]
+    _colors = [QColor(qt_enum(Qt, 'GlobalColor', c)) for c in [
+        'red', 'blue', 'magenta', 'cyan', 'green', 'darkYellow',
+        'black', 'darkRed', 'gray', 'darkCyan']]
 
     def __init__(self, parent=None, buffer_length=100, use_poly=True,
                  no_legend=False):
