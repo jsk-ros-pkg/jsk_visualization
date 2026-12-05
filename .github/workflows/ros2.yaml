@@ -38,17 +38,21 @@ jobs:
           git sparse-checkout set jsk_recognition_msgs jsk_recognition_utils
           git fetch -q --depth 1 origin master
           git checkout -q FETCH_HEAD
-      # image_view2 (exec_depend of jsk_rqt_plugins) is not built for rolling
-      # yet, as image_view2 3.0.5 does not build with rclcpp of rolling (fixed
-      # on master of jsk_common), so it is checked out of jsk_common as above.
+      # jsk_common 3.0.5 does not work on lyrical and rolling, fixed on its
+      # master, so these packages are checked out of jsk_common as above:
+      # - jsk_ros1_ros2_compat: logwarn() calls RcutilsLogger.warn(), which
+      #   is gone on lyrical and rolling
+      # - image_view2 (exec_depend of jsk_rqt_plugins): not built for
+      #   rolling, as it does not build with rclcpp of rolling
       # TODO: drop this step once the next release of jsk_common is built.
-      - name: Check out image_view2 of jsk_common (rolling)
-        if: matrix.ROS_DISTRO == 'rolling'
+      - name: Check out jsk_ros1_ros2_compat and image_view2 of jsk_common (lyrical, rolling)
+        if: matrix.ROS_DISTRO != 'jazzy'
         run: |
           git init -q ros2_deps/jsk_common
           cd ros2_deps/jsk_common
           git remote add origin https://github.com/jsk-ros-pkg/jsk_common.git
-          git sparse-checkout set jsk_ros_patch/image_view2
+          git sparse-checkout set jsk_ros1_ros2_compat \
+            ${{ matrix.ROS_DISTRO == 'rolling' && 'jsk_ros_patch/image_view2' || '' }}
           git fetch -q --depth 1 origin master
           git checkout -q FETCH_HEAD
       - uses: ros-industrial/industrial_ci@master
