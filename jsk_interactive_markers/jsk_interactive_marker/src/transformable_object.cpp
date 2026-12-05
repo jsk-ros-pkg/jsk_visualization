@@ -29,7 +29,7 @@ inline geometry_msgs::Pose inverse(geometry_msgs::Pose pose){
 TransformableObject::TransformableObject(){
   ROS_INFO("Init TransformableObject");
 #if ROS_VERSION_MAJOR != 1
-  br.reset(new tf2_ros::TransformBroadcaster(ROS1_ROS2_COMPAT::g_node));
+  br.reset(new tf2_ros::TransformBroadcaster(*ROS1_ROS2_COMPAT::g_node));
 #endif
   control_offset_pose_.orientation.x = 0;
   control_offset_pose_.orientation.y = 0;

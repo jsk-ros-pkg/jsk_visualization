@@ -130,7 +130,7 @@ public:
     }
 #if ROS_VERSION_MAJOR != 1
     if (publish_tf_) {
-      tf_broadcaster_.reset(new tf2_ros::TransformBroadcaster(node));
+      tf_broadcaster_.reset(new tf2_ros::TransformBroadcaster(*node));
       tf_buffer_.reset(new tf2_ros::Buffer(node->get_clock()));
       tf_listener_.reset(new tf2_ros::TransformListener(*tf_buffer_));
     }
